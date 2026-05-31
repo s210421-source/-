@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聲母抽卡器</title>
+
+<style>
+body{
+    font-family: "Microsoft JhengHei", sans-serif;
+    text-align:center;
+    background:#f5f5f5;
+    margin-top:80px;
+}
+
+h1{
+    color:#333;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin:40px 0;
+}
+
+.card{
+    width:180px;
+    height:250px;
+    background:white;
+    border:3px solid #333;
+    border-radius:15px;
+    font-size:100px;
+    font-weight:bold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+button{
+    font-size:24px;
+    padding:12px 30px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎴 聲母抽卡器</h1>
+
+<div class="cards">
+    <div class="card" id="card1">？</div>
+    <div class="card" id="card2">？</div>
+</div>
+
+<button onclick="drawCards()">抽兩張</button>
+
+<script>
+const symbols = [
+'ㄅ','ㄆ','ㄇ','ㄈ',
+'ㄉ','ㄊ','ㄋ','ㄌ',
+'ㄍ','ㄎ','ㄏ',
+'ㄐ','ㄑ','ㄒ',
+'ㄓ','ㄔ','ㄕ','ㄖ',
+'ㄗ','ㄘ','ㄙ'
+];
+
+function drawCards() {
+    const card1 = symbols[Math.floor(Math.random() * symbols.length)];
+    const card2 = symbols[Math.floor(Math.random() * symbols.length)];
+
+    document.getElementById("card1").textContent = card1;
+    document.getElementById("card2").textContent = card2;
+}
+</script>
+
+</body>
+</html>
